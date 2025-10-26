@@ -1,0 +1,195 @@
+id,gender,age,hypertension,heart_disease,ever_married,work_type,Residence_type,avg_glucose_level,bmi,smoking_status,stroke
+30669,Male,3,0,0,No,children,Rural,95.12,18,,0
+30468,Male,58,1,0,Yes,Private,Urban,87.96,39.2,never smoked,0
+16523,Female,8,0,0,No,Private,Urban,110.89,17.6,,0
+56543,Female,70,0,0,Yes,Private,Rural,69.04,35.9,formerly smoked,0
+46136,Male,14,0,0,No,Never_worked,Rural,161.28,19.1,,0
+32257,Female,47,0,0,Yes,Private,Urban,210.95,50.1,,0
+52800,Female,52,0,0,Yes,Private,Urban,77.59,17.7,formerly smoked,0
+41413,Female,75,0,1,Yes,Self-employed,Rural,243.53,27,never smoked,0
+15266,Female,32,0,0,Yes,Private,Rural,77.67,32.3,smokes,0
+28674,Female,74,1,0,Yes,Self-employed,Urban,205.84,54.6,never smoked,1
+10460,Female,79,0,0,Yes,Govt_job,Urban,77.08,35,,0
+64908,Male,79,0,1,Yes,Private,Urban,57.08,22,formerly smoked,0
+63884,Female,37,0,0,Yes,Private,Rural,162.96,39.4,never smoked,0
+37893,Female,37,0,0,Yes,Private,Rural,73.5,26.1,formerly smoked,0
+67855,Female,40,0,0,Yes,Private,Rural,95.04,42.4,never smoked,0
+25774,Male,35,0,0,No,Private,Rural,85.37,33,never smoked,0
+19584,Female,20,0,0,No,Private,Urban,84.62,19.7,smokes,0
+24447,Female,42,0,0,Yes,Private,Rural,82.67,22.5,never smoked,0
+49589,Female,44,0,0,Yes,Govt_job,Urban,57.33,24.6,smokes,0
+17986,Female,79,0,1,Yes,Self-employed,Urban,67.84,25.2,smokes,0
+29217,Female,65,1,0,Yes,Private,Rural,75.7,41.8,,0
+72911,Female,57,1,0,Yes,Private,Rural,129.54,60.9,smokes,0
+47175,Female,49,0,0,Yes,Private,Rural,60.22,31.5,smokes,0
+4057,Male,71,0,0,Yes,Private,Urban,198.21,27.3,formerly smoked,0
+48588,Female,59,0,0,Yes,Private,Urban,109.82,23.7,never smoked,0
+70336,Female,25,0,0,Yes,Private,Urban,60.84,24.5,never smoked,0
+66767,Female,67,0,0,Yes,Govt_job,Rural,94.61,28.4,smokes,0
+45801,Female,38,0,0,No,Private,Rural,97.49,26.9,never smoked,0
+36275,Female,54,0,0,Yes,Private,Rural,206.72,26.7,never smoked,0
+11577,Female,70,0,0,Yes,Self-employed,Rural,214.45,31.2,never smoked,0
+67210,Male,27,0,0,Yes,Self-employed,Urban,82.9,25,,0
+29908,Female,47,0,0,Yes,Private,Urban,103.26,25.4,,0
+45222,Male,58,1,0,No,Private,Urban,55.78,27.5,smokes,0
+33759,Female,3,0,0,No,children,Urban,73.74,16,,0
+40311,Female,58,0,0,Yes,Private,Urban,149.75,27,,0
+26325,Male,14,0,0,No,Govt_job,Urban,82.34,31.6,,0
+65460,Female,32,0,0,Yes,Private,Rural,62.6,25.1,formerly smoked,0
+36811,Female,23,0,0,No,Private,Urban,94.09,30.9,never smoked,0
+71750,Female,55,0,0,Yes,Private,Urban,55.42,24.8,,0
+70970,Female,17,0,0,No,Self-employed,Urban,82.18,23.4,,0
+42203,Male,59,0,0,Yes,Private,Urban,117.92,29.4,smokes,0
+55680,Male,13,0,0,No,children,Urban,114.84,18.3,,0
+11014,Male,4,0,0,No,children,Rural,79.17,20,,0
+44338,Female,16,0,0,No,children,Rural,110.63,19.5,,0
+20980,Male,67,0,0,Yes,Private,Urban,190.7,36,formerly smoked,0
+34974,Female,22,0,0,No,Private,Rural,79.81,27.7,,0
+71379,Female,45,0,0,Yes,Govt_job,Urban,113.63,27.5,smokes,0
+58261,Female,66,0,0,Yes,Private,Rural,141.24,28.5,never smoked,0
+67318,Male,58,1,0,Yes,Govt_job,Rural,56.96,26.8,smokes,0
+28526,Male,69,0,0,Yes,Self-employed,Rural,203.04,33.6,never smoked,0
+8831,Female,58,0,0,Yes,Private,Rural,94.3,29.1,,0
+65199,Female,53,0,0,Yes,Self-employed,Urban,81.51,28.5,,0
+43454,Female,78,0,0,No,Self-employed,Urban,137.74,34.9,formerly smoked,0
+7282,Male,44,0,0,Yes,Private,Rural,81.84,25.1,never smoked,0
+18518,Male,66,0,0,Yes,Private,Rural,242.3,35.3,smokes,0
+41648,Male,27,0,0,Yes,Private,Rural,102.64,26.4,smokes,0
+49003,Male,43,0,0,Yes,Private,Urban,146.01,31.5,smokes,0
+16371,Female,13,0,0,No,children,Urban,75.42,40.1,,0
+42807,Male,51,0,0,Yes,Govt_job,Urban,220.49,43.1,,0
+40181,Female,30,0,0,Yes,Private,Urban,61.45,36.7,smokes,0
+66174,Male,46,0,0,Yes,Self-employed,Rural,88.19,29.3,formerly smoked,0
+45538,Female,43,0,0,Yes,Self-employed,Rural,115.22,21.2,,0
+6319,Female,79,0,0,Yes,Private,Urban,97.93,31.2,,0
+9046,Male,67,0,1,Yes,Private,Urban,228.69,36.6,formerly smoked,1
+68249,Female,27,0,0,Yes,Private,Rural,85.6,21.4,,0
+55232,Female,38,0,0,Yes,Private,Rural,79.83,27.9,smokes,0
+11120,Female,78,1,0,Yes,Private,Urban,218.46,34.3,never smoked,0
+41940,Male,57,0,1,Yes,Private,Rural,62.2,31,formerly smoked,0
+72214,Male,61,0,0,Yes,Self-employed,Urban,69.15,27.7,formerly smoked,0
+37089,Female,37,1,0,Yes,Self-employed,Rural,127.71,36,never smoked,0
+68614,Female,48,0,0,Yes,Private,Rural,216.7,38.7,formerly smoked,0
+1686,Female,29,0,0,No,Private,Urban,71.89,27.6,never smoked,0
+22284,Male,22,0,0,No,Private,Rural,103.56,25.1,,0
+39038,Male,11,0,0,No,children,Rural,79.03,16.5,,0
+21956,Female,22,0,0,No,Private,Urban,69.94,22.8,,0
+52134,Male,53,0,0,Yes,Private,Rural,90.12,35.4,,0
+30171,Male,27,0,0,No,Govt_job,Urban,95.1,24.3,formerly smoked,0
+4480,Male,76,0,0,Yes,Private,Rural,234.58,34.3,formerly smoked,0
+2982,Female,57,1,0,Yes,Private,Rural,235.85,40.1,never smoked,0
+65535,Male,8,0,0,No,children,Rural,78.05,25.7,,0
+29865,Female,21,0,0,No,Private,Rural,89.44,21.9,smokes,0
+51676,Female,61,0,0,Yes,Self-employed,Rural,202.21,,never smoked,1
+54918,Female,18,0,0,No,Private,Rural,111.38,38.4,smokes,0
+59368,Female,78,0,0,Yes,Private,Urban,243.5,26.1,never smoked,0
+65836,Female,78,1,0,Yes,Private,Urban,182.2,30.5,formerly smoked,0
+21130,Male,33,0,0,Yes,Self-employed,Urban,229.92,25.9,smokes,0
+1703,Female,52,0,0,Yes,Private,Urban,82.24,54.7,formerly smoked,0
+16934,Female,51,0,0,Yes,Self-employed,Rural,89.84,29.9,,0
+28799,Male,11,0,0,No,children,Rural,90.69,18.6,,0
+32689,Female,48,0,0,Yes,Private,Urban,84.38,27.1,,0
+56357,Female,82,0,1,No,Private,Urban,215.6,24.9,never smoked,0
+18051,Female,54,0,0,Yes,Govt_job,Rural,91.61,25.2,never smoked,0
+40840,Female,49,0,0,Yes,Private,Rural,138.16,19.4,never smoked,0
+10449,Female,24,0,0,Yes,Private,Urban,75.23,29,never smoked,0
+38805,Female,37,0,0,Yes,Private,Rural,75.18,48.2,formerly smoked,0
+31091,Male,34,0,1,Yes,Private,Urban,106.23,,formerly smoked,0
+45053,Male,64,0,0,Yes,Govt_job,Urban,239.64,34.6,formerly smoked,0
+61837,Female,66,0,0,Yes,Self-employed,Urban,58.95,24.6,never smoked,0
+9487,Female,23,0,0,No,Private,Urban,99.92,25.8,never smoked,0
+49713,Male,68,0,0,Yes,Private,Rural,116.23,26.1,never smoked,0
+17608,Female,55,0,0,Yes,Govt_job,Urban,118.82,29,formerly smoked,0
+28102,Female,25,0,0,No,Private,Rural,66.3,27.2,never smoked,0
+1506,Female,48,0,0,No,Govt_job,Urban,101.41,20.7,smokes,0
+28333,Female,79,1,1,Yes,Self-employed,Urban,200.28,30,formerly smoked,0
+62608,Female,47,0,0,Yes,Private,Urban,136.8,37.3,never smoked,0
+40670,Female,20,0,0,No,Private,Rural,96.57,34.1,never smoked,0
+4630,Female,60,0,0,Yes,Private,Rural,66.42,23.6,never smoked,0
+21284,Female,32,0,0,Yes,Private,Urban,98.09,25.2,smokes,0
+49421,Female,66,1,0,Yes,Private,Rural,205.23,39.5,never smoked,0
+5973,Male,43,0,0,Yes,Private,Urban,86.78,23.5,smokes,0
+42996,Female,36,0,0,No,Govt_job,Rural,126.82,23.3,never smoked,0
+66333,Male,52,0,0,Yes,Self-employed,Urban,78.4,64.8,never smoked,0
+46785,Female,29,0,0,Yes,Private,Urban,63.69,28.1,smokes,0
+54312,Female,76,1,0,Yes,Self-employed,Urban,209.58,,never smoked,0
+21408,Female,39,0,0,Yes,Self-employed,Rural,89.86,24.4,never smoked,0
+49916,Male,76,0,0,Yes,Private,Rural,110.99,29.8,formerly smoked,0
+7559,Female,0.64,0,0,No,children,Urban,83.82,24.9,,0
+71038,Male,34,0,0,Yes,Private,Urban,137.96,35.1,,0
+69037,Female,72,0,0,Yes,Private,Rural,210.78,32.3,formerly smoked,0
+58617,Female,43,0,0,Yes,Self-employed,Rural,118.89,43.6,never smoked,0
+69064,Female,57,0,0,No,Self-employed,Rural,72.55,21,never smoked,0
+9404,Female,44,0,0,Yes,Private,Rural,107.41,47.3,never smoked,0
+8171,Female,4,0,0,No,children,Rural,93.25,16.6,,0
+28286,Male,44,0,0,Yes,Private,Rural,74.91,37.5,never smoked,0
+43232,Female,18,0,0,No,Private,Urban,80.05,24.2,never smoked,0
+10159,Male,41,0,0,Yes,Private,Urban,99.8,31.6,never smoked,0
+34402,Female,23,0,0,Yes,Private,Rural,91.97,21.6,formerly smoked,0
+58282,Female,53,0,0,Yes,Govt_job,Rural,64.4,31,smokes,0
+64489,Male,56,0,0,Yes,Govt_job,Rural,73.02,31.1,never smoked,0
+22706,Female,0.88,0,0,No,children,Rural,88.11,15.5,,0
+71539,Male,25,0,0,No,Private,Urban,138.29,27.3,,0
+28637,Female,14,0,0,No,children,Rural,72.36,20.5,,0
+64553,Female,53,0,0,Yes,Private,Rural,68.76,35.6,formerly smoked,0
+31741,Male,4,0,0,No,children,Rural,106.22,16.7,,0
+69936,Female,39,0,0,Yes,Private,Urban,101.52,41.8,never smoked,0
+46527,Male,53,1,1,Yes,Govt_job,Rural,109.51,41.9,never smoked,0
+22537,Male,5,0,0,No,children,Rural,85.84,16.4,,0
+50611,Male,4,0,0,No,children,Rural,110.15,17.1,,0
+13547,Female,37,0,0,Yes,Private,Urban,91.72,29.2,never smoked,0
+63732,Male,70,1,0,Yes,Self-employed,Urban,251.6,27.1,never smoked,0
+9608,Male,24,0,0,No,Private,Urban,123.1,37.9,never smoked,0
+31112,Male,80,0,1,Yes,Private,Rural,105.92,32.5,never smoked,1
+10504,Male,55,0,0,Yes,Govt_job,Rural,97.4,44.6,formerly smoked,0
+37090,Female,70,0,0,Yes,Private,Rural,68.34,22.8,formerly smoked,0
+60148,Male,34,0,0,Yes,Private,Urban,80.81,33.2,never smoked,0
+9637,Male,26,0,0,Yes,Private,Rural,120.31,22.3,smokes,0
+44862,Female,39,0,0,Yes,Private,Rural,83.51,26.4,never smoked,0
+52173,Male,38,0,0,No,Self-employed,Urban,74.09,39.6,never smoked,0
+5708,Female,20,0,0,No,Private,Urban,91.6,28.1,never smoked,0
+23462,Female,17,0,0,No,Private,Urban,87.52,39.2,never smoked,0
+2374,Male,60,1,0,Yes,Private,Rural,213.37,36,never smoked,0
+11091,Female,75,0,0,Yes,Self-employed,Rural,75.39,37.8,never smoked,0
+70374,Female,31,0,0,Yes,Private,Rural,122.41,40.3,smokes,0
+15528,Male,58,1,0,Yes,Private,Rural,223.36,41.5,formerly smoked,0
+65357,Female,5,0,0,No,children,Rural,84.59,17.7,,0
+49465,Female,13,0,0,No,children,Urban,70.16,21.2,never smoked,0
+31143,Female,22,0,0,No,Private,Rural,107.52,41.6,,0
+66972,Female,52,0,0,Yes,Govt_job,Urban,80.88,23.8,smokes,0
+55810,Female,61,0,0,Yes,Self-employed,Rural,93.48,23.7,,0
+37031,Female,78,0,1,Yes,Govt_job,Urban,70.21,24.8,never smoked,0
+34608,Male,57,0,0,Yes,Private,Rural,86.67,39,,0
+36007,Female,21,0,0,Yes,Private,Rural,101.37,37.9,never smoked,0
+14123,Female,22,0,0,Yes,Private,Rural,105.22,31.1,never smoked,0
+48298,Female,80,0,0,Yes,Private,Rural,70.31,23.2,,0
+54975,Male,7,0,0,No,Self-employed,Rural,64.06,18.9,,0
+27213,Male,64,1,0,Yes,Self-employed,Rural,178.29,36.1,never smoked,0
+44749,Female,64,0,0,No,Govt_job,Rural,81.6,36.3,smokes,0
+46468,Female,38,0,0,Yes,Self-employed,Urban,147.48,40.5,,0
+10913,Male,12,0,0,No,children,Urban,86.86,25.4,never smoked,0
+51983,Female,33,0,0,Yes,Private,Rural,71.16,46.5,smokes,0
+27029,Female,3,0,0,No,children,Urban,73.2,16.8,,0
+22320,Female,37,0,0,Yes,Private,Urban,203.81,46.6,never smoked,1
+45719,Female,22,0,0,No,Private,Rural,82,26.4,never smoked,0
+129,Female,24,0,0,No,Private,Urban,97.55,26.2,never smoked,0
+20351,Male,75,0,0,Yes,Govt_job,Urban,94.29,35.2,,0
+530,Female,12,0,0,No,children,Rural,75.22,20.9,,0
+55351,Male,63,0,0,Yes,Private,Urban,90.07,36.8,,1
+67431,Female,52,0,0,Yes,Private,Urban,73.73,34.4,formerly smoked,0
+20546,Female,68,0,0,Yes,Private,Urban,79.58,22.2,never smoked,0
+6107,Female,5,0,0,No,children,Urban,77.88,13.8,,1
+50305,Female,56,1,0,Yes,Private,Rural,205.26,40.3,never smoked,0
+52342,Female,43,0,0,Yes,Private,Rural,58.63,28.4,smokes,1
+59906,Female,40,0,0,Yes,Private,Rural,139.9,31.7,smokes,1
+59729,Male,53,0,0,Yes,Private,Urban,211.03,34.2,formerly smoked,0
+53144,Female,52,0,1,Yes,Private,Urban,72.79,54.7,never smoked,1
+3655,Male,31,0,0,Yes,Govt_job,Rural,91.65,24.6,formerly smoked,1
+11999,Female,63,0,0,Yes,Govt_job,Rural,79.92,,smokes,0
+12985,Female,69,0,0,Yes,Self-employed,Rural,225.47,36.9,never smoked,0
+38119,Male,64,0,0,Yes,Govt_job,Urban,94.48,31.1,never smoked,0
+3355,Female,64,0,0,Yes,Private,Urban,82.34,31.9,never smoked,1
+22091,Female,62,0,0,Yes,Self-employed,Urban,180.63,31.8,formerly smoked,0
+5010,Female,2,0,0,No,children,Rural,92.48,18,,1
+67177,Male,53,0,0,Yes,Private,Rural,116.66,28.5,formerly smoked,1
+58600,Male,65,1,0,Yes,Private,Urban,112.09,29.5,never smoked,0

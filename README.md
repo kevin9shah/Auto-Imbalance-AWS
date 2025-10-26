@@ -7,6 +7,11 @@ A modern web application that helps data scientists and machine learning enginee
 - 🔄 Multiple balancing techniques (SMOTE, Random Under-sampling, ADASYN)
 - 📊 Interactive visualizations of class distributions
 - 📈 Detailed metrics comparison (accuracy, precision, recall, F1-score)
+- 🎯 Advanced visualizations including:
+  - Class distribution comparison (before vs after balancing)
+  - Feature importance analysis (top 10 features)
+  - ROC curves for model comparison
+  - Precision-Recall curves for model evaluation
 - ⚡ Real-time processing and instant feedback
 - 💾 Download balanced datasets
 - 🎨 Modern, futuristic UI design
@@ -76,26 +81,75 @@ Request:
 Response:
 ```json
 {
+    "success": true,
+    "message": "File processed successfully",
+    "dataset_stats": {
+        "total_rows": 1100,
+        "total_columns": 11,
+        "missing_values": {},
+        "column_types": {}
+    },
     "imbalanced_metrics": {
-        "accuracy": 0.85,
-        "precision": 0.83,
-        "recall": 0.82,
-        "f1_score": 0.82
+        "logistic_accuracy": 0.85,
+        "logistic_precision": 0.83,
+        "logistic_recall": 0.82,
+        "logistic_f1": 0.82,
+        "logistic_roc_auc": 0.89,
+        "rf_accuracy": 0.88,
+        "rf_precision": 0.87,
+        "rf_recall": 0.88,
+        "rf_f1": 0.87,
+        "rf_roc_auc": 0.92,
+        "svm_accuracy": 0.86,
+        "svm_precision": 0.84,
+        "svm_recall": 0.85,
+        "svm_f1": 0.84,
+        "svm_roc_auc": 0.90
     },
     "balanced_metrics": {
-        "accuracy": 0.88,
-        "precision": 0.87,
-        "recall": 0.88,
-        "f1_score": 0.87
+        "logistic_accuracy": 0.88,
+        "logistic_precision": 0.87,
+        "logistic_recall": 0.88,
+        "logistic_f1": 0.87,
+        "logistic_roc_auc": 0.91,
+        "rf_accuracy": 0.90,
+        "rf_precision": 0.89,
+        "rf_recall": 0.90,
+        "rf_f1": 0.89,
+        "rf_roc_auc": 0.94,
+        "svm_accuracy": 0.89,
+        "svm_precision": 0.88,
+        "svm_recall": 0.89,
+        "svm_f1": 0.88,
+        "svm_roc_auc": 0.93
     },
     "imbalanced_dist": {
-        "class_0": 1000,
-        "class_1": 100
+        "0": 1000,
+        "1": 100
     },
     "balanced_dist": {
-        "class_0": 1000,
-        "class_1": 1000
-    }
+        "0": 1000,
+        "1": 1000
+    },
+    "feature_importance": {
+        "feature_0": 0.25,
+        "feature_1": 0.18,
+        "feature_2": 0.12,
+        "feature_3": 0.10,
+        "feature_4": 0.08,
+        "feature_5": 0.07,
+        "feature_6": 0.06,
+        "feature_7": 0.05,
+        "feature_8": 0.04,
+        "feature_9": 0.03
+    },
+    "visualizations": {
+        "class_distribution": "base64_encoded_image_data",
+        "feature_importance": "base64_encoded_image_data",
+        "roc_curves": "base64_encoded_image_data",
+        "precision_recall_curves": "base64_encoded_image_data"
+    },
+    "balanced_data": "JSON_string_with_balanced_dataset"
 }
 ```
 

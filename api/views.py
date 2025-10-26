@@ -15,6 +15,7 @@ from sklearn.preprocessing import StandardScaler, LabelEncoder
 from imblearn.over_sampling import SMOTE, ADASYN
 from imblearn.under_sampling import RandomUnderSampler
 import json
+from .visualizations import VisualizationGenerator
 
 class BalanceView(APIView):
     authentication_classes = []
@@ -55,7 +56,7 @@ class BalanceView(APIView):
         return X_train_scaled, X_test_scaled
 
     def get_model_metrics(self, model, X_train, X_test, y_train, y_test, model_name):
-        """Calculate metrics for a model."""
+        """Calculate metrics for a model and return prediction probabilities for visualizations."""
         try:
             # Fit model and make predictions
             model.fit(X_train, y_train)
@@ -69,7 +70,8 @@ class BalanceView(APIView):
                 f"{model_name}_f1": float(f1_score(y_test, y_pred, average='weighted'))
             }
             
-            # Calculate ROC AUC if the model supports predict_proba
+            # Calculate ROC AUC and get prediction probabilities
+            y_pred_proba = None
             try:
                 if hasattr(model, 'predict_proba'):
                     y_pred_proba = model.predict_proba(X_test)
@@ -83,7 +85,7 @@ class BalanceView(APIView):
                 print(f"ROC AUC calculation failed for {model_name}: {str(e)}")
                 metrics[f"{model_name}_roc_auc"] = 0.0
                 
-            return metrics
+            return metrics, y_pred_proba
                 
         except Exception as e:
             print(f"Error in get_model_metrics for {model_name}: {str(e)}")
@@ -93,7 +95,31 @@ class BalanceView(APIView):
                 f"{model_name}_recall": 0.0,
                 f"{model_name}_f1": 0.0,
                 f"{model_name}_roc_auc": 0.0
-            }
+            }, None
+
+    def get_feature_importance(self, X, y, feature_names):
+        """Get feature importance using a RandomForestClassifier."""
+        try:
+            # Ensure we have enough samples
+            if len(y) < 5 or len(np.unique(y)) < 2:
+                return {}
+
+            # Train a RandomForestClassifier to get feature importances
+            model = RandomForestClassifier(n_estimators=100, random_state=42)
+            model.fit(X, y)
+
+            # Get feature importances
+            importances = model.feature_importances_
+            feature_importance = {name: imp for name, imp in zip(feature_names, importances)}
+
+            # Sort by importance
+            sorted_importance = sorted(feature_importance.items(), key=lambda item: item[1], reverse=True)
+            
+            return dict(sorted_importance)
+
+        except Exception as e:
+            print(f"Error calculating feature importance: {str(e)}")
+            return {}
 
     def get_metrics(self, X, y):
         try:
@@ -129,15 +155,25 @@ class BalanceView(APIView):
                 'svm': SVC(kernel='rbf', probability=True, random_state=42)
             }
 
-            # Get metrics for each model
+            # Get metrics for each model and collect prediction probabilities
             metrics = {}
+            y_pred_probas = []
+            model_names = []
+            
             for model_name, model in models.items():
                 print(f"Training {model_name}...")
                 try:
-                    model_metrics = self.get_model_metrics(
+                    model_metrics, y_pred_proba = self.get_model_metrics(
                         model, X_train_scaled, X_test_scaled, y_train, y_test, model_name
                     )
                     metrics.update(model_metrics)
+                    
+                    # Ensure y_pred_proba is the right shape for binary classification
+                    if y_pred_proba is not None and y_pred_proba.shape[1] == 2:
+                        y_pred_proba = y_pred_proba[:, 1]  # Get probability of positive class
+                    
+                    y_pred_probas.append(y_pred_proba)
+                    model_names.append(model_name)
                 except Exception as e:
                     print(f"Error with {model_name}: {str(e)}")
                     metrics.update({
@@ -147,13 +183,15 @@ class BalanceView(APIView):
                         f"{model_name}_f1": 0.0,
                         f"{model_name}_roc_auc": 0.0
                     })
+                    y_pred_probas.append(None)
+                    model_names.append(model_name)
             
             # Add debugging information
             print(f"Data shapes - X_train: {X_train_scaled.shape}, X_test: {X_test_scaled.shape}")
             print(f"Class distribution - train: {Counter(y_train)}, test: {Counter(y_test)}")
             print(f"Calculated metrics: {metrics}")
             
-            return metrics
+            return metrics, y_test, y_pred_probas, model_names
             
         except Exception as e:
             print(f"Error calculating metrics: {str(e)}")
@@ -172,7 +210,7 @@ class BalanceView(APIView):
                     f"{model_name}_f1": 0.0,
                     f"{model_name}_roc_auc": 0.0
                 })
-            return metrics
+            return metrics, None, [], []
 
     def preprocess_features(self, df):
         """Preprocess features by handling missing values and categorical data."""
@@ -346,7 +384,11 @@ class BalanceView(APIView):
             try:
                 # Get metrics for imbalanced dataset
                 print("\nCalculating metrics for imbalanced dataset...")
-                imbalanced_metrics = self.get_metrics(X, y)
+                imbalanced_metrics, y_test_imbalanced, y_pred_probas_imbalanced, model_names = self.get_metrics(X, y)
+                
+                # Get feature importance
+                print("\nCalculating feature importance...")
+                feature_importance = self.get_feature_importance(X, y, X.columns)
                 
                 # Calculate class distribution for imbalanced dataset
                 imbalanced_dist = y.value_counts().to_dict()
@@ -357,7 +399,7 @@ class BalanceView(APIView):
                 
                 # Get metrics for balanced dataset
                 print("\nCalculating metrics for balanced dataset...")
-                balanced_metrics = self.get_metrics(X_balanced, y_balanced)
+                balanced_metrics, y_test_balanced, y_pred_probas_balanced, _ = self.get_metrics(X_balanced, y_balanced)
                 
                 # Calculate class distribution for balanced dataset
                 balanced_dist = pd.Series(y_balanced).value_counts().to_dict()
@@ -372,6 +414,42 @@ class BalanceView(APIView):
                     'data': balanced_df.values.tolist()
                 }
                 
+                # Generate visualizations
+                print("\nGenerating visualizations...")
+                visualizations = {}
+                
+                try:
+                    # Generate visualizations for balanced dataset (better for ROC/PR curves)
+                    if y_test_balanced is not None and len(y_pred_probas_balanced) > 0:
+                        visualizations = VisualizationGenerator.generate_all_visualizations(
+                            imbalanced_dist=imbalanced_dist,
+                            balanced_dist=balanced_dist,
+                            method=method,
+                            feature_importance=feature_importance,
+                            models_metrics=balanced_metrics,
+                            y_test=y_test_balanced,
+                            y_pred_probas=y_pred_probas_balanced,
+                            model_names=model_names
+                        )
+                    else:
+                        print("Warning: Could not generate ROC/PR curves due to missing test data")
+                        # Still generate class distribution and feature importance plots
+                        if imbalanced_dist and balanced_dist:
+                            class_dist_plot = VisualizationGenerator.create_class_distribution_plot(
+                                imbalanced_dist, balanced_dist, method
+                            )
+                            if class_dist_plot:
+                                visualizations['class_distribution'] = class_dist_plot
+                        
+                        if feature_importance:
+                            feature_imp_plot = VisualizationGenerator.create_feature_importance_plot(feature_importance)
+                            if feature_imp_plot:
+                                visualizations['feature_importance'] = feature_imp_plot
+                                
+                except Exception as e:
+                    print(f"Error generating visualizations: {str(e)}")
+                    visualizations = {}
+                
                 response_data = {
                     'success': True,
                     'message': 'File processed successfully',
@@ -381,6 +459,8 @@ class BalanceView(APIView):
                     'imbalanced_dist': imbalanced_dist,
                     'balanced_dist': balanced_dist,
                     'balanced_data': json.dumps(balanced_data),
+                    'feature_importance': feature_importance,
+                    'visualizations': visualizations,
                 }
                 
                 return Response(response_data)

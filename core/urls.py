@@ -6,6 +6,10 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('api.urls')),
-    re_path('.*', TemplateView.as_view(template_name='index.html')),
-] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    path('api/', include('api.urls')),  # Your backend API endpoints
+    re_path(r'^.*$', TemplateView.as_view(template_name='index.html')),  # React frontend
+]
+
+# Serve static files only in development
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

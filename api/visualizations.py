@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import base64
 import io
-from sklearn.metrics import roc_curve, auc, precision_recall_curve
+from sklearn.metrics import roc_curve, auc, precision_recall_curve, confusion_matrix
 from collections import Counter
 
 # Set style for better-looking plots
@@ -195,7 +195,7 @@ class VisualizationGenerator:
     
     @staticmethod
     def generate_all_visualizations(imbalanced_dist, balanced_dist, method, feature_importance, 
-                                  models_metrics, y_test, y_pred_probas, model_names):
+                                  models_metrics, y_test, y_pred_probas, model_names, y_pred_labels=None, corr_df=None):
         """Generate all visualizations and return as base64 encoded images."""
         visualizations = {}
         
@@ -226,7 +226,74 @@ class VisualizationGenerator:
             if pr_plot:
                 visualizations['precision_recall_curves'] = pr_plot
             
+            # Confusion matrices (if predictions provided)
+            if y_test is not None and y_pred_labels:
+                cm_plot = VisualizationGenerator.create_confusion_matrices_plot(y_test, y_pred_labels, model_names)
+                if cm_plot:
+                    visualizations['confusion_matrices'] = cm_plot
+            
+            # Correlation heatmap for features if provided
+            if corr_df is not None and not corr_df.empty:
+                corr_plot = VisualizationGenerator.create_correlation_heatmap(corr_df)
+                if corr_plot:
+                    visualizations['correlation_heatmap'] = corr_plot
+            
         except Exception as e:
             print(f"Error generating visualizations: {str(e)}")
         
         return visualizations
+
+    @staticmethod
+    def create_confusion_matrices_plot(y_test, y_pred_labels, model_names):
+        """Create a grid of confusion matrices for each model."""
+        try:
+            # Filter out None predictions
+            pairs = [(name, pred) for name, pred in zip(model_names, y_pred_labels) if pred is not None]
+            if not pairs:
+                return None
+            n = len(pairs)
+            cols = min(3, n)
+            rows = (n + cols - 1) // cols
+            fig, axes = plt.subplots(rows, cols, figsize=(6*cols, 5*rows))
+            if rows == 1 and cols == 1:
+                axes = [[axes]]
+            elif rows == 1:
+                axes = [axes]
+            idx = 0
+            for r in range(rows):
+                for c in range(cols):
+                    ax = axes[r][c] if rows > 1 else axes[0][c]
+                    if idx < n:
+                        name, pred = pairs[idx]
+                        cm = confusion_matrix(y_test, pred)
+                        sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', ax=ax)
+                        ax.set_title(f'{name.upper()} Confusion Matrix')
+                        ax.set_xlabel('Predicted')
+                        ax.set_ylabel('Actual')
+                    else:
+                        ax.axis('off')
+                    idx += 1
+            plt.tight_layout()
+            return VisualizationGenerator.plot_to_base64(fig)
+        except Exception as e:
+            print(f"Error creating confusion matrices: {str(e)}")
+            return None
+
+    @staticmethod
+    def create_correlation_heatmap(df):
+        """Create correlation heatmap for numeric features (cap to top 30 by variance)."""
+        try:
+            numeric_df = df.select_dtypes(include=['int64', 'float64'])
+            if numeric_df.shape[1] > 30:
+                # pick top 30 columns by variance
+                variances = numeric_df.var().sort_values(ascending=False)
+                numeric_df = numeric_df[variances.index[:30]]
+            corr = numeric_df.corr(numeric_only=True)
+            fig, ax = plt.subplots(figsize=(12, 10))
+            sns.heatmap(corr, cmap='coolwarm', center=0, square=True, cbar_kws={'shrink': .7})
+            ax.set_title('Feature Correlation Heatmap')
+            plt.tight_layout()
+            return VisualizationGenerator.plot_to_base64(fig)
+        except Exception as e:
+            print(f"Error creating correlation heatmap: {str(e)}")
+            return None
